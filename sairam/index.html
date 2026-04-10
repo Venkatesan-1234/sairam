@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Sairam Engineering College – CSE Department Library</title>
+  <meta name="description"
+    content="Digital Library Management System for the Department of Computer Science and Engineering, Sri Sairam Engineering College, Chennai." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="mainApp">
+
+    <!-- TOP NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <img src="images (1).jpg" alt="Logo" class="nav-logo" onerror="this.src='sairam_logo.png'" />
+        <div class="nav-brand-text">
+          <span class="nav-college">Sri Sairam Engineering College</span>
+          <span class="nav-dept">CSE Department Library</span>
+        </div>
+      </div>
+      <div class="nav-links"></div>
+      <div class="nav-right">
+        <span class="nav-user-badge" id="navUserRole">Admin</span>
+        <button class="btn-logout" onclick="doLogout()">Logout</button>
+        <button class="nav-hamburger" onclick="toggleMobileNav()">☰</button>
+      </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-college-info">
+        <img src="images (1).jpg" alt="Sri Sairam Engineering College" class="sidebar-logo"
+          onerror="this.src='sairam_logo.png'" />
+        <div class="sidebar-college-name">Sri Sairam Engineering College</div>
+        <div class="sidebar-dept">Dept. of Computer Science &amp; Engineering</div>
+      </div>
+
+      <div class="sidebar-section-label">Main Menu</div>
+      <button class="nav-btn active" onclick="showPage('dashboard')" id="nav-dashboard">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+        </svg>
+        Dashboard
+      </button>
+      <button class="nav-btn" onclick="showPage('books')" id="nav-books">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V6h10v2z" />
+        </svg>
+        Books
+      </button>
+      <button class="nav-btn" onclick="showPage('borrowed')" id="nav-borrowed">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" />
+        </svg>
+        Borrowed Books
+      </button>
+      <button class="nav-btn" onclick="showPage('returned')" id="nav-returned">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+        </svg>
+        Returned Books
+      </button>
+
+      <div class="sidebar-section-label">Students</div>
+      <button class="nav-btn" onclick="showPage('addStudent')" id="nav-addStudent">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+        </svg>
+        Add Student
+      </button>
+      <button class="nav-btn" onclick="showPage('students')" id="nav-students">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+        </svg>
+        Students List
+      </button>
+
+      <div class="sidebar-section-label">Reports</div>
+      <button class="nav-btn" onclick="showPage('reports')" id="nav-reports">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+        </svg>
+        Reports &amp; Analytics
+      </button>
+      <button class="nav-btn" onclick="showPage('settings')" id="nav-settings">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+        </svg>
+        Admin Settings
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
+
+      <!-- ==================== DASHBOARD ==================== -->
+      <div id="page-dashboard" class="page active">
+        <!-- College Banner -->
+        <div class="college-banner">
+          <img src="images (1).jpg" alt="Sri Sairam Engineering College" class="college-banner-logo"
+            onerror="this.src='sairam_logo.png'" />
+          <div class="college-banner-text">
+            <h2>Sri Sairam Engineering College, Chennai</h2>
+            <p>Department of Computer Science and Engineering · West Tambaram, Tamil Nadu 600 044</p>
+            <span class="banner-lib">📚 CSE Department Library</span>
+          </div>
+        </div>
+
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p>Overview of library statistics and recent activity</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-blue">
+            <div class="stat-icon-wrap"><span class="stat-icon">📚</span></div>
+            <div class="stat-info"><span class="stat-label">Total Books</span><span class="stat-value"
+                id="statTotalBooks">0</span></div>
+          </div>
+          <div class="stat-card stat-green">
+            <div class="stat-icon-wrap"><span class="stat-icon">✅</span></div>
+            <div class="stat-info"><span class="stat-label">Available</span><span class="stat-value"
+                id="statAvailable">0</span></div>
+          </div>
+          <div class="stat-card stat-orange">
+            <div class="stat-icon-wrap"><span class="stat-icon">📤</span></div>
+            <div class="stat-info"><span class="stat-label">Borrowed</span><span class="stat-value"
+                id="statBorrowed">0</span></div>
+          </div>
+          <div class="stat-card stat-red">
+            <div class="stat-icon-wrap"><span class="stat-icon">⚠️</span></div>
+            <div class="stat-info"><span class="stat-label">Overdue</span><span class="stat-value"
+                id="statOverdue">0</span></div>
+          </div>
+          <div class="stat-card stat-purple">
+            <div class="stat-icon-wrap"><span class="stat-icon">🎓</span></div>
+            <div class="stat-info"><span class="stat-label">Students</span><span class="stat-value"
+                id="statStudents">0</span></div>
+          </div>
+          <div class="stat-card stat-teal">
+            <div class="stat-icon-wrap"><span class="stat-icon">📥</span></div>
+            <div class="stat-info"><span class="stat-label">Returned</span><span class="stat-value"
+                id="statReturned">0</span></div>
+          </div>
+        </div>
+
+        <div class="dashboard-row">
+          <div class="dashboard-card chart-card">
+            <h3>📈 Borrow Trends (Last 7 Days)</h3>
+            <canvas id="borrowChart" height="200"></canvas>
+          </div>
+          <div class="dashboard-card chart-card">
+            <h3>📊 Category Distribution</h3>
+            <canvas id="categoryChart" height="200"></canvas>
+          </div>
+        </div>
+
+        <div class="dashboard-card recent-activity">
+          <h3>🕒 Recent Activity</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Book</th>
+                  <th>Student</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BOOKS ==================== -->
+      <div id="page-books" class="page">
+        <div class="page-header">
+          <h1>Books Collection</h1>
+          <p>CSE Department Library – <strong id="totalBooksLabel">1,723</strong> books</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="bookSearch" placeholder="Search title, author, publisher, ID..."
+              oninput="filterBooks()" />
+          </div>
+          <select id="categoryFilter" onchange="filterBooks()" class="filter-select">
+            <option value="">All Categories</option>
+            <option value="Data Structure">Data Structures</option>
+            <option value="Algorithm">Algorithms</option>
+            <option value="Java">Java</option>
+            <option value="C++">C / C++</option>
+            <option value="Database">Database / DBMS</option>
+            <option value="Network">Networks</option>
+            <option value="Operating System">Operating Systems</option>
+            <option value="Artificial Intelligence">AI / ML</option>
+            <option value="Web">Web Technology</option>
+            <option value="Software">Software Engineering</option>
+            <option value="Compiler">Compiler Design</option>
+            <option value="Computer Architecture">Architecture</option>
+            <option value="Microprocessor">Microprocessors</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Digital">Digital Design</option>
+            <option value="Communication">Communication</option>
+            <option value="Ethics">Ethics</option>
+          </select>
+          <select id="availFilter" onchange="filterBooks()" class="filter-select">
+            <option value="">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Borrowed">Borrowed</option>
+          </select>
+          <select id="sortBooks" onchange="filterBooks()" class="filter-select">
+            <option value="id">Sort by ID</option>
+            <option value="title">Sort by Title</option>
+            <option value="author">Sort by Author</option>
+          </select>
+        </div>
+        <div class="table-meta">
+          <span id="bookCount">Showing books</span>
+          <div class="pagination" id="bookPagination"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Book ID</th>
+                <th>Book Name</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>ISBN</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="booksBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ==================== BORROWED ==================== -->
+      <div id="page-borrowed" class="page">
+        <div class="page-header">
+          <h1>Borrowed Books</h1>
+          <p>Currently borrowed books and overdue tracking</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="borrowSearch" placeholder="Search by book or student..."
+              oninput="filterBorrowed()" />
+          </div>
+          <select id="borrowStatusFilter" onchange="filterBorrowed()" class="filter-select">
+            <option value="">All Status</option>
+            <option value="On Time">On Time</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Book Name</th>
+                <th>Student Name</th>
+                <th>Student ID</th>
+                <th>Borrow Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="borrowedBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ==================== RETURNED ==================== -->
+      <div id="page-returned" class="page">
+        <div class="page-header">
+          <h1>Returned Books</h1>
+          <p>History of all returned books</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="returnSearch" placeholder="Search returned books..." oninput="filterReturned()" />
+          </div>
+          <button class="btn-primary" onclick="exportReturned()">📥 Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Book Name</th>
+                <th>Student Name</th>
+                <th>Borrow Date</th>
+                <th>Return Date</th>
+                <th>Fine Paid</th>
+              </tr>
+            </thead>
+            <tbody id="returnedBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ==================== ADD STUDENT ==================== -->
+      <div id="page-addStudent" class="page">
+        <div class="page-header">
+          <h1>Add Student</h1>
+          <p>Register a new student to the library system</p>
+        </div>
+        <div class="form-card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" id="sName" placeholder="e.g. ARUN KUMAR S" />
+            </div>
+            <div class="form-group">
+              <label>Student ID <span class="req">*</span></label>
+              <input type="text" id="sId" placeholder="e.g. SEC24CS001" />
+            </div>
+            <div class="form-group">
+              <label>Register Number <span class="req">*</span></label>
+              <input type="text" id="sReg" placeholder="e.g. 2403412510421001" />
+            </div>
+            <div class="form-group">
+              <label>Department</label>
+              <input type="text" id="sDept" value="Computer Science and Engineering" readonly />
+            </div>
+            <div class="form-group">
+              <label>Year <span class="req">*</span></label>
+              <select id="sYear">
+                <option value="">Select Year</option>
+                <option value="I">I Year</option>
+                <option value="II">II Year</option>
+                <option value="III">III Year</option>
+                <option value="IV">IV Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Section <span class="req">*</span></label>
+              <select id="sSec">
+                <option value="">Select Section</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Email ID <span class="req">*</span></label>
+              <input type="email" id="sEmail" placeholder="e.g. student@srisairam.edu.in" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span class="req">*</span></label>
+              <input type="tel" id="sPhone" placeholder="10-digit number" maxlength="10" />
+            </div>
+            <div class="form-group">
+              <label>Batch</label>
+              <input type="text" id="sBatch" placeholder="e.g. 2024-2028" />
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="sStatus">
+                <option value="Active">Active</option>
+                <option value="Blocked">Blocked</option>
+              </select>
+            </div>
+          </div>
+          <div id="studentFormError" class="form-error"></div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="addStudent()">➕ Add Student</button>
+            <button class="btn-secondary" onclick="clearStudentForm()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== STUDENTS LIST ==================== -->
+      <div id="page-students" class="page">
+        <div class="page-header">
+          <h1>Students List</h1>
+          <p>CSE Department – All Batches (2014–2028)</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="studentSearch" placeholder="Search by name, ID, reg no..."
+              oninput="filterStudents()" />
+          </div>
+          <select id="yearFilter" onchange="filterStudents()" class="filter-select">
+            <option value="">All Years</option>
+            <option value="I">I Year</option>
+            <option value="II">II Year</option>
+            <option value="III">III Year</option>
+            <option value="IV">IV Year</option>
+          </select>
+          <select id="secFilter" onchange="filterStudents()" class="filter-select">
+            <option value="">All Sections</option>
+            <option value="A">Section A</option>
+            <option value="B">Section B</option>
+            <option value="C">Section C</option>
+            <option value="D">Section D</option>
+          </select>
+          <select id="statusFilter" onchange="filterStudents()" class="filter-select">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="table-meta">
+          <span id="studentCount">Loading...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Reg No</th>
+                <th>Year</th>
+                <th>Section</th>
+                <th>Batch</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ==================== REPORTS ==================== -->
+      <div id="page-reports" class="page">
+        <div class="page-header">
+          <h1>Reports &amp; Analytics</h1>
+          <p>Library statistics, insights and export tools</p>
+        </div>
+        <div class="report-actions">
+          <button class="btn-primary" onclick="exportBooksCSV()">📥 Export Books (CSV)</button>
+          <button class="btn-primary" onclick="exportStudentsCSV()">📥 Export Students (CSV)</button>
+          <button class="btn-primary" onclick="exportTransCSV()">📥 Export Transactions (CSV)</button>
+          <button class="btn-secondary" onclick="printReport()">🖨️ Print Report</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card stat-blue">
+            <div class="stat-icon-wrap"><span class="stat-icon">📚</span></div>
+            <div class="stat-info"><span class="stat-label">Total Books</span><span class="stat-value"
+                id="rTotalBooks">0</span></div>
+          </div>
+          <div class="stat-card stat-green">
+            <div class="stat-icon-wrap"><span class="stat-icon">🎓</span></div>
+            <div class="stat-info"><span class="stat-label">Students</span><span class="stat-value"
+                id="rStudents">0</span></div>
+          </div>
+          <div class="stat-card stat-orange">
+            <div class="stat-icon-wrap"><span class="stat-icon">📤</span></div>
+            <div class="stat-info"><span class="stat-label">Active Borrows</span><span class="stat-value"
+                id="rBorrowed">0</span></div>
+          </div>
+          <div class="stat-card stat-red">
+            <div class="stat-icon-wrap"><span class="stat-icon">💰</span></div>
+            <div class="stat-info"><span class="stat-label">Fine Collected</span><span class="stat-value"
+                id="rFines">₹0</span></div>
+          </div>
+        </div>
+        <div class="dashboard-row">
+          <div class="dashboard-card chart-card">
+            <h3>📚 Top 10 Most Borrowed Books</h3>
+            <canvas id="topBooksChart" height="260"></canvas>
+          </div>
+          <div class="dashboard-card chart-card">
+            <h3>🎓 Year-wise Borrow Distribution</h3>
+            <canvas id="yearBorrowChart" height="260"></canvas>
+          </div>
+        </div>
+        <div class="dashboard-card">
+          <h3>📋 Audit Log</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Book</th>
+                  <th>Student</th>
+                  <th>Date &amp; Time</th>
+                  <th>By</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SETTINGS ==================== -->
+      <div id="page-settings" class="page">
+        <div class="page-header">
+          <h1>Admin Settings</h1>
+          <p>Configure library system preferences</p>
+        </div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>⚙️ Fine Configuration</h3>
+            <div class="form-group">
+              <label>Fine per overdue day (₹)</label>
+              <input type="number" id="finePerDay" value="2" min="0" max="100" />
+            </div>
+            <div class="form-group">
+              <label>Maximum borrow days</label>
+              <input type="number" id="maxBorrowDays" value="14" min="1" max="60" />
+            </div>
+            <button class="btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+          </div>
+          <div class="settings-card">
+            <h3>ℹ️ System Information</h3>
+            <p><b>College:</b> Sri Sairam Engineering College</p>
+            <p><b>Location:</b> West Tambaram, Chennai – 600 044</p>
+            <p><b>Department:</b> Computer Science &amp; Engineering</p>
+            <p><b>System:</b> Library Management System v2.0</p>
+            <p><b>Total Records:</b> <span id="settingTotal">Loading...</span></p>
+            <p><b>Current User:</b> <span id="settingUser">—</span></p>
+          </div>
+          <div class="settings-card">
+            <h3>🔄 Reset Data</h3>
+            <p>Reset all borrow/return transactions to the demo state. Books will remain unchanged.</p>
+            <br />
+            <button class="btn-danger" onclick="resetDemoData()">🔄 Reset Transactions</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- BORROW MODAL -->
+  <div id="borrowModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📤 Borrow Book</h2>
+        <button class="modal-close" onclick="closeModal('borrowModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="borrowBookInfo" class="borrow-book-info"></div>
+        <div class="form-group">
+          <label>Search &amp; Select Student <span class="req">*</span></label>
+          <input type="text" id="borrowStudentSearch" placeholder="Type student name or ID..."
+            oninput="searchStudentForBorrow()" />
+          <div id="borrowStudentList" class="student-dropdown"></div>
+        </div>
+        <div class="form-group">
+          <label>Selected Student</label>
+          <input type="text" id="selectedStudentDisplay" readonly placeholder="No student selected" />
+          <input type="hidden" id="selectedStudentId" />
+        </div>
+        <div class="form-group">
+          <label>Borrow Date</label>
+          <input type="date" id="borrowDate" />
+        </div>
+        <div class="form-group">
+          <label>Due Date (auto: <span id="maxDaysLabel">14</span> days)</label>
+          <input type="date" id="dueDate" readonly />
+        </div>
+        <div id="borrowError" class="form-error"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="confirmBorrow()">✅ Confirm Borrow</button>
+        <button class="btn-secondary" onclick="closeModal('borrowModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY MODAL -->
+  <div id="historyModal" class="modal-overlay hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="historyTitle">📖 Borrow History</h2>
+        <button class="modal-close" onclick="closeModal('historyModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Book</th>
+                <th>Borrow Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="books_all.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
